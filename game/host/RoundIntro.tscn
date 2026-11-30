@@ -24,13 +24,15 @@ layout_mode = 2
 text = "Round 1"
 horizontal_alignment = 1
 
-[node name="PromptLabel" type="Label" parent="VBoxContainer" unique_id=1710967723]
-layout_mode = 2
-text = "Worst job interview ever"
-horizontal_alignment = 1
-
 [node name="SoundsContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=152296581]
 layout_mode = 2
+
+[node name="PlayerContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=239850428]
+layout_mode = 2
+
+[node name="TimerLabel" type="Label" parent="VBoxContainer" unique_id=624410229]
+layout_mode = 2
+horizontal_alignment = 1
 
 [node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1933838218]
 layout_mode = 2

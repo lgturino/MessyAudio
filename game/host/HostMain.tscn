@@ -43,3 +43,11 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("3_cfvhj")
+
+[node name="WritingTimer" type="Timer" parent="GameManager" unique_id=815278219]
+wait_time = 120.0
+one_shot = true
+
+[node name="VotingTimer" type="Timer" parent="GameManager" unique_id=1403611149]
+wait_time = 20.0
+one_shot = true

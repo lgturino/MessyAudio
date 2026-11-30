@@ -3,9 +3,13 @@ extends Control
 
 signal continue_requested
 
+@onready var game_manager = get_tree().root.get_node("HostMain/GameManager")
+
 @onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var sounds_container: VBoxContainer = $VBoxContainer/SoundsContainer
 @onready var continue_button: Button = $VBoxContainer/ContinueButton
+@onready var player_container: VBoxContainer = $VBoxContainer/PlayerContainer
+@onready var timer_label: Label = $VBoxContainer/TimerLabel
 
 const SOUND_DELAY: float = 1.0
 
@@ -15,17 +19,16 @@ var sound_names: Array[String] = []
 var sound_index: int = 0
 var auto_playing: bool = false
 
+var player_indicators: Dictionary = {}
 
 func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	audio_player.finished.connect(_on_audio_finished)
 
-
 # SETUP
 
-func setup(round_number: int, prompt: String, names: Array[String]) -> void:
+func setup(round_number: int, names: Array[String]) -> void:
 	$VBoxContainer/RoundLabel.text = "Round %d" % round_number
-	$VBoxContainer/PromptLabel.text = prompt
 	sound_names = names
 
 	for child in sounds_container.get_children():
@@ -41,6 +44,13 @@ func setup(round_number: int, prompt: String, names: Array[String]) -> void:
 		button.disabled = true
 		button.pressed.connect(_on_sound_pressed.bind(i))
 
+func _process(_delta: float) -> void:
+	if game_manager.writing_timer.is_stopped():
+		return
+
+	var seconds_left = ceili(game_manager.writing_timer.time_left)
+	var time_text = "%02d:%02d" % [seconds_left / 60, seconds_left % 60]
+	timer_label.text = "Time Left: %s" % time_text
 
 # AUTOMATIC PLAYBACK
 
@@ -63,6 +73,7 @@ func play_next_sound() -> void:
 		for button in sound_buttons:
 			button.disabled = false
 		print("All sounds finished!")
+		start_writing_screen()
 		return
 	
 	sound_buttons[sound_index].text = "%d. %s" % [
@@ -110,3 +121,37 @@ func _on_sound_pressed(index: int) -> void:
 
 func _on_continue_pressed() -> void:
 	continue_requested.emit()
+
+# WRITING PHASE
+
+func start_writing_screen() -> void:
+	setup_player_names()
+	game_manager.start_writing_phase()
+
+
+func setup_player_names() -> void:
+	for child in player_container.get_children():
+		player_container.remove_child(child)
+		child.queue_free()
+
+	player_indicators.clear()
+
+	for player_id in game_manager.players:
+		var player = game_manager.players[player_id]
+
+		if not player["connected"]:
+			continue
+
+		var label := CenteredLabel.new()
+		label.text = player["name"] + " — Writing..."
+		player_container.add_child(label)
+
+		player_indicators[player_id] = label
+
+func mark_submitted(player_id: String) -> void:
+	if not player_indicators.has(player_id):
+		return
+
+	var label: Label = player_indicators[player_id]
+	label.text = game_manager.players[player_id]["name"] + " — Submitted ✓"
+	label.modulate = Color.GREEN
