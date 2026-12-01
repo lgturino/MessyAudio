@@ -3,7 +3,6 @@ extends Node
 @onready var game_manager = get_tree().root.get_node("HostMain/GameManager")
 
 signal continue_requested
-signal playback_complete
 
 @onready var timer_label: Label = $VBoxContainer/TimerLabel
 @onready var voting_status_label: Label = $VBoxContainer/VotingStatusLabel
@@ -144,14 +143,11 @@ func play_matchup() -> void:
 
 	continue_button.disabled = false
 	
-	if submissions.size() < 2:
-		display_voting_results()
-	else:
-		timer_label.show()
-		voting_status_label.show()
+	timer_label.show()
+	voting_status_label.show()
 
-		update_voting_status()
-		game_manager.start_voting()
+	update_voting_status()
+	game_manager.start_voting()
 
 
 func display_voting_results() -> void:
@@ -177,7 +173,13 @@ func display_voting_results() -> void:
 			result["count"],
 			result["percentage"]
 		]
+		
+		var score_label := CenteredLabel.new()
+		score_label.text = str(game_manager.get_matchup_scores()[author_id])
+		
 		vote_containers[i].add_child(count_label)
+		vote_containers[i].add_child(score_label)
+		
 		vote_containers[i].show()
 
 

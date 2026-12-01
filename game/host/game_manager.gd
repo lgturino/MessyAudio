@@ -35,9 +35,6 @@ signal writing_complete
 signal vote_received
 signal voting_complete
 
-signal scores_updated
-
-
 # ============================================================
 # NODE REFERENCES
 # ============================================================
@@ -114,7 +111,6 @@ func add_player(player_id: String, player_name: String) -> void:
 
 	players[player_id] = {
 		"name": player_name,
-		# "avatar": avatar,
 		"score": 0,
 		"connected": true
 	}
@@ -245,7 +241,7 @@ func end_writing_phase() -> void:
 func start_voting() -> void:
 	set_phase(Phase.VOTING)
 
-	if all_votes_received():
+	if all_votes_received() or game_round["matchups"][game_round["matchup_index"]]["submissions"].size() < 2:
 		end_voting()
 		return
 
@@ -300,8 +296,8 @@ func all_votes_received() -> bool:
 func end_voting() -> void:
 	if current_phase != Phase.VOTING:
 		return
-
 	voting_timer.stop()
+	score_matchup(1000, 250)
 	set_phase(Phase.RESULTS)
 	voting_complete.emit()
 
@@ -383,18 +379,38 @@ func get_matchup_scores() -> Dictionary:
 # SCOREBOARD
 # ============================================================
 
-func get_scoreboard() -> Array[Dictionary]:
-	# Return players and cumulative scores, sorted highest first.
-	# Intended for the Scoreboard screen.
-	return []
+func get_scoreboard() -> Array:
+	# Return players list sorted by score
+
+	var sorted_players = players.keys()
+
+	sorted_players.sort_custom(func(a, b):
+		return players[a]["score"] > players[b]["score"]
+	)
+
+	return sorted_players
 
 
-func get_winner_ids() -> Array[String]:
-	# Return the player ID(s) tied for the highest score.
-	# Used for the final winner announcement.
-	return []
+
+func get_winner_ids() -> Array:
+	var winners = []
+	var sorted_players = get_scoreboard()
+
+	if sorted_players.is_empty():
+		return winners
+
+	var highest_score = players[sorted_players[0]]["score"]
+
+	for player_id in sorted_players:
+		if players[player_id]["score"] == highest_score:
+			winners.append(player_id)
+		else:
+			break
+
+	return winners
 
 
-func reset_scores() -> void:
-	# Reset all player scores to zero for a new game.
-	pass
+
+# func reset_scores() -> void:
+# 	# Reset all player scores to zero for a new game.
+# 	pass

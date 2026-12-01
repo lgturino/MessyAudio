@@ -2,7 +2,9 @@
 extends Control
 
 
+# ============================================================
 # SCENE REFERENCES
+# ============================================================
 
 @onready var screen_container: Control = $ScreenMargins/ScreenContainer
 @onready var game_manager: Node = $GameManager
@@ -10,54 +12,69 @@ extends Control
 const LOBBY_SCENE = preload("res://host/Lobby.tscn")
 const ROUND_INTRO_SCENE = preload("res://host/RoundIntro.tscn")
 const ANSWER_PLAYBACK_SCENE = preload("res://host/AnswerPlayback.tscn")
+const SCOREBOARD_SCENE = preload("res://host/ScoreBoard.tscn")
 
 
+# ============================================================
 # INITIALIZATION
+# ============================================================
 
 func _ready() -> void:
-	
-	# player adding tests
+	game_manager.writing_complete.connect(_on_writing_complete)
+
+	# Temporary mock players for testing.
 	game_manager.add_player("player_1", "Joseph")
 	game_manager.add_player("player_2", "Maia")
 	game_manager.add_player("player_3", "Meedo")
 	game_manager.add_player("player_4", "Luis")
-	game_manager.add_player("player_5", "Rik")	
-	
-	show_lobby()
-	
-	print(game_manager.players)
-	game_manager.writing_complete.connect(_on_writing_complete)
+	game_manager.add_player("player_5", "Rik")
 
+	show_lobby()
+
+
+# ============================================================
 # SCREEN MANAGEMENT
+# ============================================================
 
 func clear_screen() -> void:
 	for child in screen_container.get_children():
 		screen_container.remove_child(child)
 		child.queue_free()
 
+
 func add_screen(screen: Control) -> void:
 	screen_container.add_child(screen)
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-# LOBBY
+
+# ============================================================
+# LOBBY / GAME START
+# ============================================================
 
 func show_lobby() -> void:
 	clear_screen()
 
 	var lobby = LOBBY_SCENE.instantiate()
 	add_screen(lobby)
+
 	lobby.start_requested.connect(_on_start_requested)
 	lobby.update_players(game_manager.players)
-	
+
 	game_manager.players_changed.connect(lobby.update_players)
 
 
 func _on_start_requested() -> void:
-	# intro()
 	begin_next_round()
 
 
-# ROUND SETUP
+# ============================================================
+# ROUND SETUP / INTRO
+# ============================================================
+
+func begin_next_round() -> void:
+	game_manager.start_round()
+	show_round_intro()
+
 
 func show_round_intro() -> void:
 	clear_screen()
@@ -74,31 +91,49 @@ func show_round_intro() -> void:
 
 	round_intro.setup(game_manager.game_round["round_number"], sound_names)
 	round_intro.continue_requested.connect(_on_continue_requested)
-	round_intro.start_sound_sequence(sound_streams)
+
 	game_manager.submission_received.connect(round_intro.mark_submitted)
 
-func _on_writing_complete() -> void:
-	show_next_valid_matchup()
+	round_intro.start_sound_sequence(sound_streams)
+
+
+# ============================================================
+# WRITING PHASE
+# ============================================================
 
 func _on_continue_requested() -> void:
 	game_manager.end_writing_phase()
 
-func begin_next_round() -> void:
-	game_manager.start_round()
-	show_round_intro()
+
+func _on_writing_complete() -> void:
+	show_next_valid_matchup()
 
 
-# WRITING PHASE
+# ============================================================
+# ANSWER PLAYBACK / MATCHUP PROGRESSION
+# ============================================================
 
-# Coming next: Display prompt, timer, and submission status.
+func show_next_valid_matchup() -> void:
+	var matchups = game_manager.game_round["matchups"]
 
-# ANSWER PLAYBACK
+	while game_manager.game_round["matchup_index"] < matchups.size():
+		var matchup = matchups[game_manager.game_round["matchup_index"]]
+
+		if game_manager.matchup_has_submissions(matchup):
+			show_answer_playback()
+			return
+
+		game_manager.game_round["matchup_index"] += 1
+
+	show_scoreboard()
 
 
 func show_answer_playback() -> void:
+	game_manager.set_phase(game_manager.Phase.PLAYBACK)
 	clear_screen()
+
 	var matchup = game_manager.game_round["matchups"][game_manager.game_round["matchup_index"]]
-	
+
 	var playback = ANSWER_PLAYBACK_SCENE.instantiate()
 	add_screen(playback)
 
@@ -116,35 +151,44 @@ func _on_playback_continue_requested() -> void:
 	game_manager.game_round["matchup_index"] += 1
 	show_next_valid_matchup()
 
-func show_next_valid_matchup() -> void:
-	var matchups = game_manager.game_round["matchups"]
 
-	while game_manager.game_round["matchup_index"] < matchups.size():
-		var matchup = matchups[game_manager.game_round["matchup_index"]]
+# ============================================================
+# SCOREBOARD / ROUND COMPLETION
+# ============================================================
 
-		if game_manager.matchup_has_submissions(matchup):
-			show_answer_playback()
-			return
+func show_scoreboard() -> void:
+	game_manager.set_phase(game_manager.Phase.SCOREBOARD)
+	clear_screen()
 
-		game_manager.game_round["matchup_index"] += 1
+	var scoreboard = SCOREBOARD_SCENE.instantiate()
+	add_screen(scoreboard)
 
-	end_round()
+	var is_final = game_manager.game_round["round_number"] >= game_manager.MAX_ROUNDS
 
-func end_round() -> void:
-	if game_manager.game_round["round_number"] < game_manager.MAX_ROUNDS:
-		begin_next_round()
-	else:
+	scoreboard.setup(is_final)
+	scoreboard.continue_requested.connect(_on_scoreboard_continue)
+
+
+func _on_scoreboard_continue() -> void:
+	if game_manager.game_round["round_number"] >= game_manager.MAX_ROUNDS:
 		end_game()
+	else:
+		begin_next_round()
+
+
+# ============================================================
+# GAME END
+# ============================================================
 
 func end_game() -> void:
 	clear_screen()
-	print("Game finished!")
 	game_manager.end_game()
+	print("Game finished!")
 
-# VOTING / SCORING
 
-# Later: Display voting results and update scores.
-
+# ============================================================
+# DEBUG INPUT
+# ============================================================
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
@@ -156,22 +200,33 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.keycode >= KEY_1 and event.keycode <= KEY_8:
 		var player_index = event.keycode - KEY_1
 		var player_id = "player_%d" % (player_index + 1)
+
 		if game_manager.current_phase == game_manager.Phase.VOTING:
 			debug_submit_vote(player_id)
 		elif game_manager.current_phase == game_manager.Phase.WRITING:
 			debug_submit_answer(player_id)
 
+
+# ============================================================
+# DEBUG ANSWER SUBMISSION
+# ============================================================
+
 func debug_submit_answer(player_id: String) -> void:
 	var submission = {
-			"texts": [
-				"Testing submission from " + player_id,
-				"This is the second line.",
-				"And this is the final line."
-			],
-			"sounds": game_manager.game_round["sound_ids"].slice(0, 3)
-		}
-	
+		"texts": [
+			"Testing submission from " + player_id,
+			"This is the second line.",
+			"And this is the final line."
+		],
+		"sounds": game_manager.game_round["sound_ids"].slice(0, 3)
+	}
+
 	game_manager.submit_answer(player_id, submission)
+
+
+# ============================================================
+# DEBUG VOTING
+# ============================================================
 
 func debug_submit_vote(player_id: String) -> void:
 	if not OS.is_debug_build():
@@ -182,14 +237,17 @@ func debug_submit_vote(player_id: String) -> void:
 	# Only connected players who aren't authors can vote.
 	if not game_manager.players.has(player_id):
 		return
+
 	if not game_manager.players[player_id]["connected"]:
 		return
+
 	if player_id in matchup["players"]:
 		return
+
 	if matchup["votes"].has(player_id):
 		return
 
-	# Find the available answers.
+	# Randomly vote for one of the submitted answers.
 	var choices = matchup["submissions"].keys()
 
 	if choices.size() < 2:
