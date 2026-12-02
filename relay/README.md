@@ -17,7 +17,7 @@ Add `relay_client.gd` as a child Node (or instantiate `RelayClient.new()`).
 
 **See `reference_client.gd` for an example.**
 
-Connecting:
+**Connecting:**
 
 `func connect_as_host(url: String) -> int` tells relay to create a room where you are a host
 `signal room_created(code: int)` notifies that you are now HOST of the room with the given code
@@ -34,14 +34,14 @@ Connecting:
 `func disconnect_from_relay()` closes the connection.
 
 
-Errors:
+**Errors:**
 (this can happen from any function call)
 
 `signal connection_failed(reason: String)` reports relay errors or a host's lost relay connection.
 
 
-Messaging:
-TIP: messages are strings, but if you want to send/receive a message as a Dict, you can use JSON.stringify() and JSON.parse()
+**Messaging:**
+(TIP: messages are strings, but if you want to send/receive a message as a Dict, you can use JSON.stringify() and JSON.parse() )
 
 `func send_to_host(message: String)` sends from a PLAYER to its host.
 
