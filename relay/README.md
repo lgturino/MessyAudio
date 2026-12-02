@@ -35,12 +35,14 @@ Add `relay_client.gd` as a child Node (or instantiate `RelayClient.new()`).
 
 
 **Errors:**
+
 (this can happen from any function call)
 
 `signal connection_failed(reason: String)` reports relay errors or a host's lost relay connection.
 
 
 **Messaging:**
+
 (TIP: messages are strings, but if you want to send/receive a message as a Dict, you can use JSON.stringify() and JSON.parse() )
 
 `func send_to_host(message: String)` sends from a PLAYER to its host.
