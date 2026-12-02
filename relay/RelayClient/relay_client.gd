@@ -45,16 +45,16 @@ func connect_as_player(code: int, url: String) -> int:
 func _connect(new_role: Role, code: int, url: String) -> int:
 	_ensure_socket()
 	if role != Role.NONE:
-		push_error("tried connecting when already connected")
+		push_warning("tried connecting when already connected")
 		return ERR_ALREADY_IN_USE
 	if not url.begins_with("ws://") and not url.begins_with("wss://"):
-		push_error("bad relay url")
+		push_warning("bad relay url")
 		return ERR_INVALID_PARAMETER
 	role = new_role
 	_pending_code = code
 	var error := socket.connect_to_url(url)
 	if error != OK:
-		push_error("failed connecting to relay")
+		push_warning("failed connecting to relay")
 		role = Role.NONE
 	return error
 
@@ -62,7 +62,7 @@ func _connect(new_role: Role, code: int, url: String) -> int:
 ## Must be used by a Player
 func send_to_host(message: String) -> int:
 	if role != Role.PLAYER or room_code == 0:
-		push_error("invalid send_to_host")
+		push_warning("invalid send_to_host")
 		return ERR_UNCONFIGURED
 	return socket.send(JSON.stringify({"type": "message", "target": "host", "message": message}))
 
@@ -71,7 +71,7 @@ func send_to_host(message: String) -> int:
 func send_to_player(id: int, message: String) -> int:
 	if role != Role.HOST or room_code == 0:
 		# can only send as host
-		push_error("invalid send_to_player")
+		push_warning("invalid send_to_player")
 		return ERR_UNCONFIGURED
 	return socket.send(JSON.stringify({"type": "message", "target": id, "message": message}))
 
@@ -79,7 +79,7 @@ func send_to_player(id: int, message: String) -> int:
 ## Must be used by the Host
 func broadcast_to_players(message: String) -> int:
 	if role != Role.HOST or room_code == 0:
-		push_error("invalid broadcast_to_players")
+		push_warning("invalid broadcast_to_players")
 		return ERR_UNCONFIGURED
 	return socket.send(JSON.stringify({"type": "message", "target": "players", "message": message}))
 

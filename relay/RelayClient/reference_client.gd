@@ -8,6 +8,8 @@ const Relay = preload("res://relay_client.gd")
 const URL := "ws://127.0.0.1:9123"
 var relay: RelayClient
 
+@onready var Log: RichTextLabel = $"../Log"
+
 func _ready() -> void:
 	# this is the RelayClient
 	relay = Relay.new()
@@ -22,6 +24,13 @@ func _ready() -> void:
 	relay.host_disconnected.connect(func(): print("Host disconnected"))
 	relay.connection_failed.connect(func(reason: String): push_warning(reason))
 
+	# Example connection 
+	$"../Host".pressed.connect(host)
+	$"../Join".pressed.connect(_on_joined_pressed)
+
+	
+	
+
 # call this to become a host
 func host() -> void:
 	var error := relay.connect_as_host(URL)
@@ -34,20 +43,36 @@ func join(code: int) -> void:
 	if error != OK:
 		push_warning(error_string(error))
 
+func _on_joined_pressed() -> void:
+	var code_text: String = $"../CodeField".text.strip_edges()
+	if not code_text.is_valid_int():
+		push_warning("not valid room code")
+		return
+	join(code_text.to_int())
+
 func _on_room_created(code: int) -> void:
+	Log.append_text("\nCreated room: %d" % code)
 	print("Share room code: ", code)
 
 func _on_room_joined(code: int, id: int) -> void:
 	print("Joined room %d as player %d" % [code, id])
-	relay.send_to_host("Hello, host!")
+	Log.append_text("\nJoined room %d as player %d" % [code, id])
+	relay.send_to_host("Hello, host! From player %d" % id)
 
 func _on_player_joined(id: int) -> void:
 	print("Player joined: ", id)
-	relay.send_to_player(id, "Welcome!")
-	# relay.broadcast_to_players("A round is starting")
+	Log.append_text("\nPlayer joined: %d" % id)
+	relay.send_to_player(id, "Welcome! From host")
+	relay.broadcast_to_players("Player %d has joined the game!" % id)
 
 func _on_received_message(message: String, sender_id: int) -> void:
 	print("Message from %d: %s" % [sender_id, message])
+	Log.append_text("\nMessage from %d: %s" % [sender_id, message])
 
 func _on_player_disconnected(id: int) -> void:
 	print("Player disconnected: ", id)
+	Log.append_text("Player disconnected: " % id)
+
+
+
+	
