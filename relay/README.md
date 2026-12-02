@@ -3,8 +3,11 @@
 The relay server is at [url]
 
 files:
+
 `relay_client.gd`: the Client API for you to use
+
 `reference_client.gd`: a starter point for using the client API
+
 `relay_server.gd`: the actual relay that runs in a public server
 
 ## Client API (what you need to know)
