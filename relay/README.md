@@ -3,8 +3,16 @@
 The relay server is at [url]
 
 files:
+<<<<<<< HEAD
 `RelayClient/relay_client.gd`: the Client API for you to use
 `RelayClient/reference_client.gd`: a starter point for using the client API
+=======
+
+`relay_client.gd`: the Client API for you to use
+
+`reference_client.gd`: a starter point for using the client API
+
+>>>>>>> 0384f0342dd30799f47022c77bf83cf91bc287cf
 `relay_server.gd`: the actual relay that runs in a public server
 
 ## Client API (what you need to know)
@@ -14,38 +22,38 @@ Add `relay_client.gd` as a child Node (or instantiate `RelayClient.new()`).
 
 **See `reference_client.gd` for an example.**
 
-Connecting:
+**Connecting:**
 
-`func connect_as_host(url: String) -> int` tells relay to create a room where you are a host
-`signal room_created(code: int)` notifies that you are now HOST of the room with the given code
+- `func connect_as_host(url: String) -> int` tells relay to create a room where you are a host
+- `signal room_created(code: int)` notifies that you are now HOST of the room with the given code
 
-`func connect_as_player(code: int, url: String) -> int:` tells relay you want to join a room #code
-`signal room_joined(code: int, id: int)` notifies that you are now PLAYER of the room #code
+- `func connect_as_player(code: int, url: String) -> int:` tells relay you want to join a room #code
+- `signal room_joined(code: int, id: int)` notifies that you are now PLAYER of the room #code
 
-`signal player_joined(id: int)` notify the HOST that a player #id connected to your room
-`signal player_disconnected(id: int)` notify the HOST that player #id disconnected
-		NOTE: rn, if a player connects again after disconnecting, it will have a different #id
+- `signal player_joined(id: int)` notify the HOST that a player #id connected to your room
+- `signal player_disconnected(id: int)` notify the HOST that player #id disconnected
+		(NOTE: rn, if a player connects again after disconnecting, it will have a different #id)
 		
-`signal host_disconnected()` notifies a player when the host leaves or its relay connection closes.
+- `signal host_disconnected()` notifies a player when the host leaves or its relay connection closes.
 
-`func disconnect_from_relay()` closes the connection.
+- `func disconnect_from_relay()` closes the connection.
 
 
-Errors:
+**Errors:**
+
+- `signal connection_failed(reason: String)` reports relay errors or a host's lost relay connection.
 (this can happen from any function call)
 
-`signal connection_failed(reason: String)` reports relay errors or a host's lost relay connection.
+**Messaging:**
 
+(TIP: messages are strings, but if you want to send/receive a message as a Dict, you can use JSON.stringify() and JSON.parse() )
 
-Messaging:
-TIP: messages are strings, but if you want to send/receive a message as a Dict, you can use JSON.stringify() and JSON.parse()
+- `func send_to_host(message: String)` sends from a PLAYER to its host.
 
-`func send_to_host(message: String)` sends from a PLAYER to its host.
+- `func send_to_player(id: int, message: String)` sends from a HOST to one player.
+- `func broadcast_to_players(message: String)` sends from a HOST to every player in its room.
 
-`func send_to_player(id: int, message: String)` sends from a HOST to one player.
-`func broadcast_to_players(message: String)` sends from a HOST to every player in its room.
-
-`signal received_message(message: String, sender_id: int)` reports a received message and its sender id.
+- `signal received_message(message: String, sender_id: int)` reports a received message and its sender id.
 
 
 Connection and room registration are asynchronous: wait for `room_created(code)` or `room_joined(code, id)` before sending messages. 
