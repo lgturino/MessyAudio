@@ -2,4 +2,4 @@
 .godot/
 /android/
 *.uid
-addons/godot_vim
+*/addons/godot_vim

@@ -5,7 +5,7 @@ extends Node
 # Also call any other relay function such as relay.send_to_host(message)
 
 const Relay = preload("res://relay_client.gd")
-const URL := "ws://127.0.0.1:9123"
+const URL := "wss://turino14-relay.sipb.cloud"
 var relay: RelayClient
 
 @onready var Log: RichTextLabel = $"../Log"

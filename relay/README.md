@@ -100,6 +100,13 @@ The WebSocketPeer logic is adapted from https://github.com/godotengine/godot-dem
 
 Read the top comments in relay_server.gd
 
+To run locally
 ```sh
 godot --headless --path . --script res://relay_server.gd -- 9123
 ```
+
+To host in [hyades](https://hyades.mit.edu)
+- Obtain a forgejo.mit.edu token
+- `make login`
+- `make deploy`
+- ssh into hyades and start VM
