@@ -147,11 +147,11 @@ func _on_message(id: int, raw: String) -> void:
 		_send(room["host"], {"type": "message", "id": id, "message": message})
 	elif identity["role"] == "host":
 		var target = data.get("target")
-		if target == "players":
+		if (target is int or target is float) and room["players"].has(int(target)) and int(target) == target:
+			_send(int(target), {"type": "message", "id": id, "message": message})
+		elif target == "players":
 			for player_id: int in room["players"]:
 				_send(player_id, {"type": "message", "id": id, "message": message})
-		elif (target is int or target is float) and room["players"].has(int(target)) and int(target) == target:
-			_send(int(target), {"type": "message", "id": id, "message": message})
 		else:
 			_error(id, "player unavailable")
 
