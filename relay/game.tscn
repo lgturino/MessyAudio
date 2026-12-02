@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://uh4p87qphics"]
+
+[ext_resource type="Script" uid="uid://c1tuvlbpabndr" path="res://reference_client.gd" id="1_80nbo"]
+
+[node name="Game" type="Control" unique_id=789287809]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 107.0
+offset_right = 1.0
+offset_bottom = 107.0
+
+[node name="Host" type="Button" parent="." unique_id=1996012938]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 39.0
+offset_right = 111.0
+offset_bottom = 70.0
+text = "Host a Game"
+
+[node name="Join" type="Button" parent="." unique_id=1827396244]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -47.0
+offset_right = 112.0
+offset_bottom = -16.0
+text = "Join as Player"
+
+[node name="Log" type="RichTextLabel" parent="." unique_id=1381564517]
+custom_maximum_size = Vector2(400, 600)
+layout_mode = 0
+offset_left = 286.0
+offset_top = -89.0
+offset_right = 671.0
+offset_bottom = 511.0
+text = "Log:"
+
+[node name="CodeField" type="LineEdit" parent="." unique_id=833710055]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -90.0
+offset_right = 206.0
+offset_bottom = -59.0
+placeholder_text = "Room Code"
+
+[node name="NetworkClient" type="Node" parent="." unique_id=1270774394]
+script = ExtResource("1_80nbo")
