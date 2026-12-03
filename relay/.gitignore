@@ -3,3 +3,4 @@
 /android/
 *.uid
 */addons/godot_vim
+build

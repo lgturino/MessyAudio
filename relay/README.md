@@ -1,6 +1,6 @@
 # WebSocket relay
 
-The relay server is at [url]
+The relay server is at `wss://turino14-relay.sipb.cloud`
 
 files:
 
