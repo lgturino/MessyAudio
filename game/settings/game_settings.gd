@@ -6,7 +6,21 @@ const SAVE_PATH := "user://settings.cfg"
 const DEFAULT_PROMPTS: Array[String] = [
 	"The world's worst job interview",
 	"A terrible first date",
-	"An emergency at a fast-food restaurant",
+	"An emergency at a restaurant",
+	"A disastrous family vacation",
+	"The best way to spend your lottery winnings",
+	"The incident at the zoo",
+	"The villain has the superhero trapped! What's their evil plan?",
+	"The most satisfying experience on a day off",
+	"Why aunt Carol isn't allowed at the antique store anymore",
+	"Uncle Brad's top-tier life advice",
+	"Explaining a meme to a reserved grandmother",
+	"Day in the life of a cyborg sea animal",
+	"A very simple task done very poorly",
+	"Your Shark Tank invention pitch submission",
+	"A last-minute present for the office Secret Santa",
+	"A seemingly harmless prank gone wrong",
+	"What you don't want to overhear in a rest stop bathroom",
 ]
 
 var prompts: Array[String] = []
