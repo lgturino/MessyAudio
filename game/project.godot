@@ -26,3 +26,7 @@ HighLevelNetworkHandler="*res://high_level_example/scripts/high_level_network_ha
 [dotnet]
 
 project/assembly_name="Godot Multiplayer"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_vim/plugin.cfg")

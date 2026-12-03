@@ -10,3 +10,5 @@
 export.cfg
 export_credentials.cfg
 *.tmp
+
+addons/godot_vim
