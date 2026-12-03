@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://c8c63jpqleqlq" path="res://host/HostTheme.tres" id="1_ddqsk"]
 [ext_resource type="Script" uid="uid://dieem8mvryl6e" path="res://host/host_main.gd" id="1_u4cql"]
 [ext_resource type="Script" uid="uid://gaxyuwhbvtk6" path="res://host/game_manager.gd" id="3_cfvhj"]
+[ext_resource type="Script" uid="uid://yiebe2kowol" path="res://host/network_client.gd" id="4_ai82k"]
 
 [node name="HostMain" type="Control" unique_id=321322049]
 layout_mode = 3
@@ -51,3 +52,12 @@ one_shot = true
 [node name="VotingTimer" type="Timer" parent="GameManager" unique_id=1403611149]
 wait_time = 20.0
 one_shot = true
+
+[node name="NetworkClient" type="Node" parent="." unique_id=273868614]
+script = ExtResource("4_ai82k")
+
+[node name="RoomCode" type="Label" parent="." unique_id=1008130877]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 45.0
+text = "Room Code: "

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c2r6l7fo5si8e"]
+
+[ext_resource type="Script" uid="uid://d0assoejdc6pq" path="res://start_menu.gd" id="1_d3352"]
+
+[node name="StartMenu" type="Control" unique_id=1160830817]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d3352")
+
+[node name="Host" type="Button" parent="." unique_id=2067211405]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 44.0
+offset_right = 257.0
+offset_bottom = 121.0
+text = "Host Game"
+
+[node name="Join" type="Button" parent="." unique_id=927589587]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 98.0
+offset_right = 631.0
+offset_bottom = 144.0
+text = "Join Game
+"
+
+[node name="CodeField" type="LineEdit" parent="." unique_id=1838928540]
+layout_mode = 0
+offset_left = 481.0
+offset_top = 34.0
+offset_right = 661.0
+offset_bottom = 80.0
+placeholder_text = "Game Code"

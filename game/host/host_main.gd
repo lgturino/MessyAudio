@@ -23,11 +23,11 @@ func _ready() -> void:
 	game_manager.writing_complete.connect(_on_writing_complete)
 
 	# Temporary mock players for testing.
-	game_manager.add_player("player_1", "Joseph")
-	game_manager.add_player("player_2", "Maia")
-	game_manager.add_player("player_3", "Meedo")
-	game_manager.add_player("player_4", "Luis")
-	game_manager.add_player("player_5", "Rik")
+	# game_manager.add_player("player_1", "Joseph")
+	# game_manager.add_player("player_2", "Maia")
+	# game_manager.add_player("player_3", "Meedo")
+	# game_manager.add_player("player_4", "Luis")
+	# game_manager.add_player("player_5", "Rik")
 
 	show_lobby()
 

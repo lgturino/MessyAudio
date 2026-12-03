@@ -15,13 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Godot Multiplayer"
-run/main_scene="uid://cbe1lwkrpopib"
+run/main_scene="uid://c2r6l7fo5si8e"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
-
-[autoload]
-
-HighLevelNetworkHandler="*res://high_level_example/scripts/high_level_network_handler.gd"
 
 [dotnet]
 

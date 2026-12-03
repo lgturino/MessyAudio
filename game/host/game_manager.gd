@@ -29,6 +29,8 @@ var current_phase: Phase = Phase.LOBBY
 
 signal players_changed(players: Dictionary)
 
+signal round_sounds_selected(round_number: int, sounds: Array)
+
 signal submission_received(player_id)
 signal writing_complete
 
@@ -47,7 +49,7 @@ signal voting_complete
 # GAME DATA
 # ============================================================
 
-var players: Dictionary = {}
+var players: Dictionary = {} # player_id: String -> {"name": player_name, "score": 0, "connected": true}
 
 var game_round: Dictionary = {
 	"round_number": 0,
@@ -137,6 +139,11 @@ func start_round() -> void:
 	generate_matchups()
 	select_round_sounds()
 
+	var sounds: Array = []
+	for sound_id in game_round["sound_ids"]:
+		sounds.append({"id": sound_id, "name": sound_library.get_sound_name(sound_id)})
+	round_sounds_selected.emit(game_round["round_number"], sounds)
+
 
 func reset_round() -> void:
 	game_round["sound_ids"].clear()
@@ -196,7 +203,7 @@ func start_writing_phase() -> void:
 	writing_timer.start()
 
 
-func submit_answer(player_id, submission) -> void:
+func submit_answer(player_id: String, submission: Dictionary) -> void:
 	if current_phase != Phase.WRITING:
 		return
 
