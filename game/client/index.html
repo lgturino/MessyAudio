@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room client</title>
+</head>
+<body>
+  <h1>Join a room</h1>
+  <label>Room code <input id="code" inputmode="numeric" maxlength="4" placeholder="1234"></label>
+  <label>Name <input id="name" maxlength="40" placeholder="Bob"></label>
+  <button id="join">Connect and join</button>
+  <button id="disconnect" disabled>Disconnect</button>
+  <h2>Answer</h2>
+  <form id="answer">
+    <div><label>Line 1 <input class="answer-text" required></label> <select class="answer-sound" required></select></div>
+    <div><label>Line 2 <input class="answer-text" required></label> <select class="answer-sound" required></select></div>
+    <div><label>Line 3 <input class="answer-text" required></label> <select class="answer-sound" required></select></div>
+    <button id="submit" disabled>Submit answer</button>
+  </form>
+  <pre id="log" aria-live="polite"></pre>
+
+  <script>
+    const url = "wss://turino14-relay.sipb.cloud";
+    const codeInput = document.querySelector("#code");
+    const nameInput = document.querySelector("#name");
+    const joinButton = document.querySelector("#join");
+    const disconnectButton = document.querySelector("#disconnect");
+    const answerForm = document.querySelector("#answer");
+    const submitButton = document.querySelector("#submit");
+    const soundSelects = [...document.querySelectorAll(".answer-sound")];
+    const log = document.querySelector("#log");
+    let socket;
+    let joined = false;
+    let roundSounds = [];
+
+    function write(message) {
+      log.textContent += message + "\n";
+    }
+
+    joinButton.addEventListener("click", () => {
+      const code = Number(codeInput.value.trim());
+      const name = nameInput.value.trim();
+      if (!/^\d{4}$/.test(codeInput.value.trim()) || code < 1000 || !name) {
+        write("Enter a four-digit room code and a name.");
+        return;
+      }
+
+      socket = new WebSocket(url);
+      joined = false;
+      roundSounds = [];
+      submitButton.disabled = true;
+      joinButton.disabled = true;
+      write("Connecting...");
+
+      socket.addEventListener("open", () => {
+        socket.send(JSON.stringify({ type: "join", code }));
+        write("Sent room join request.");
+      });
+
+      socket.addEventListener("message", (event) => {
+        write("Received: " + event.data);
+        let response;
+        try {
+          response = JSON.parse(event.data);
+        } catch {
+          return;
+        }
+        if (response.type === "joined") {
+          joined = true;
+          socket.send(JSON.stringify({
+            type: "message",
+            target: "host",
+            message: JSON.stringify({ type: "join", name })
+          }));
+          disconnectButton.disabled = false;
+          write("Sent player name to host.");
+        } else if (response.type === "message" && typeof response.message === "string") {
+          let message;
+          try {
+            message = JSON.parse(response.message);
+          } catch {
+            return;
+          }
+          if (message.type === "round_sounds" && Array.isArray(message.sounds)) {
+            roundSounds = message.sounds;
+            for (const select of soundSelects) {
+              select.replaceChildren(new Option("Choose a sound", ""));
+              for (const sound of roundSounds) {
+                select.add(new Option(sound.name, sound.id));
+              }
+            }
+            answerForm.reset();
+            submitButton.disabled = !joined || roundSounds.length === 0;
+            write("Round " + message.round_number + " sounds are ready.");
+          }
+        }
+      });
+
+      socket.addEventListener("error", () => write("WebSocket error. Check the relay and browser console."));
+      socket.addEventListener("close", () => {
+        write("Disconnected.");
+        joinButton.disabled = false;
+        disconnectButton.disabled = true;
+        submitButton.disabled = true;
+        joined = false;
+        roundSounds = [];
+        socket = null;
+      });
+    });
+
+    disconnectButton.addEventListener("click", () => socket?.close());
+
+    answerForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!joined || socket?.readyState !== WebSocket.OPEN || roundSounds.length === 0) return;
+
+      const texts = [...document.querySelectorAll(".answer-text")].map(input => input.value.trim());
+      const sounds = soundSelects.map(select => select.value);
+      if (texts.some(text => !text) || sounds.some(id => !roundSounds.some(sound => sound.id === id))) {
+        write("Fill in all three lines and choose three sounds.");
+        return;
+      }
+
+      socket.send(JSON.stringify({
+        type: "message",
+        target: "host",
+        message: JSON.stringify({
+          type: "submit_answer",
+          submission: JSON.stringify({ texts, sounds })
+        })
+      }));
+      submitButton.disabled = true;
+      write("Answer sent.");
+    });
+  </script>
+</body>
+</html>
