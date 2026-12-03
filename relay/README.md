@@ -1,6 +1,8 @@
 # WebSocket relay
 
-The relay server is at `wss://turino14-relay.sipb.cloud`
+The relay server is exposed through `wss://turino14-relay.sipb.cloud`
+
+The example `RelayClient/project.godot` can be played at https://seccomp.itch.io/testrelayclient
 
 files:
 
