@@ -1,0 +1,310 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://client/client_main.gd" id="1_client"]
+[ext_resource type="Theme" uid="uid://c8c63jpqleqlq" path="res://host/HostTheme.tres" id="2_theme"]
+
+[node name="ClientMain" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_client")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22401339, 0.15673754, 0.48017287, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margins" type="MarginContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="JoinScreen" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "SOUNDS ABOUT WRITE"
+
+[node name="NameLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Your name"
+
+[node name="NameEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+placeholder_text = "Name"
+max_length = 16
+
+[node name="CodeLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Join code (on the big screen)"
+
+[node name="CodeEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+placeholder_text = "1234"
+max_length = 4
+virtual_keyboard_type = 2
+
+[node name="JoinButton" type="Button" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+text = "Join"
+
+[node name="StatusLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="BackButton" type="Button" parent="Scroll/Margins/JoinScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+text = "Back"
+
+[node name="InfoScreen" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 16
+
+[node name="InfoTitle" type="Label" parent="Scroll/Margins/InfoScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Heads up!"
+
+[node name="InfoText" type="Label" parent="Scroll/Margins/InfoScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Watch the big screen!"
+
+[node name="WriteScreen" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 16
+
+[node name="RoundLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Round 1"
+
+[node name="PromptLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Prompt"
+
+[node name="TimerLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Time left: 120 s"
+
+[node name="HearLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Tap to hear the sounds:"
+
+[node name="SoundGrid" type="GridContainer" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+columns = 2
+
+[node name="Sound1" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+text = "Sound 1"
+
+[node name="Sound2" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+text = "Sound 2"
+
+[node name="Sound3" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+text = "Sound 3"
+
+[node name="Sound4" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+text = "Sound 4"
+
+[node name="Sound5" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+text = "Sound 5"
+
+[node name="PickLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Pick 3 sounds, put them in any order, and write the lines in between:"
+
+[node name="Text1" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+placeholder_text = "Line 1"
+max_length = 120
+
+[node name="SoundPick1" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+
+[node name="Text2" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+placeholder_text = "Line 2"
+max_length = 120
+
+[node name="SoundPick2" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+
+[node name="Text3" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+placeholder_text = "Line 3"
+max_length = 120
+
+[node name="SoundPick3" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 56)
+
+[node name="SubmitButton" type="Button" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 64)
+text = "Submit"
+
+[node name="WriteStatus" type="Label" parent="Scroll/Margins/WriteScreen"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="VoteScreen" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 16
+
+[node name="VoteTitle" type="Label" parent="Scroll/Margins/VoteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Which story was funnier?"
+
+[node name="VoteTimer" type="Label" parent="Scroll/Margins/VoteScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Time left: 20 s"
+
+[node name="StoryA" type="Button" parent="Scroll/Margins/VoteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "Story A"
+
+[node name="StoryB" type="Button" parent="Scroll/Margins/VoteScreen"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 96)
+text = "Story B"
+
+[node name="GameOverScreen" type="VBoxContainer" parent="Scroll/Margins"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 16
+
+[node name="GameOverTitle" type="Label" parent="Scroll/Margins/GameOverScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Game over!"
+
+[node name="WinnerLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Winner:"
+
+[node name="ThanksLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Thanks for playing."
+
+[node name="CountdownLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Closing in 6..."
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="pressed" from="Scroll/Margins/JoinScreen/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="Scroll/Margins/JoinScreen/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SoundGrid/Sound1" to="." method="_on_sound_1_pressed"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SoundGrid/Sound2" to="." method="_on_sound_2_pressed"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SoundGrid/Sound3" to="." method="_on_sound_3_pressed"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SoundGrid/Sound4" to="." method="_on_sound_4_pressed"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SoundGrid/Sound5" to="." method="_on_sound_5_pressed"]
+[connection signal="item_selected" from="Scroll/Margins/WriteScreen/SoundPick1" to="." method="_on_sound_pick_1_item_selected"]
+[connection signal="item_selected" from="Scroll/Margins/WriteScreen/SoundPick2" to="." method="_on_sound_pick_2_item_selected"]
+[connection signal="item_selected" from="Scroll/Margins/WriteScreen/SoundPick3" to="." method="_on_sound_pick_3_item_selected"]
+[connection signal="pressed" from="Scroll/Margins/WriteScreen/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="Scroll/Margins/VoteScreen/StoryA" to="." method="_on_story_a_pressed"]
+[connection signal="pressed" from="Scroll/Margins/VoteScreen/StoryB" to="." method="_on_story_b_pressed"]

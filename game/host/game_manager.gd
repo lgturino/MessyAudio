@@ -28,6 +28,7 @@ var current_phase: Phase = Phase.LOBBY
 # ============================================================
 
 signal players_changed(players: Dictionary)
+signal phase_changed(phase: Phase)
 
 signal submission_received(player_id)
 signal writing_complete
@@ -91,6 +92,7 @@ func _ready() -> void:
 
 func set_phase(new_phase: Phase) -> void:
 	current_phase = new_phase
+	phase_changed.emit(new_phase)
 
 func start_game() -> void:
 	pass
@@ -175,8 +177,8 @@ func generate_matchups() -> void:
 
 
 func select_random_prompt() -> String:
-	# Placeholder: replace with prompt library.
-	return "Random Prompt"
+	# Prompts come from the Settings screen (settings/game_settings.gd).
+	return GameSettings.next_prompt()
 
 
 func matchup_has_submissions(matchup: Dictionary) -> bool:
@@ -214,7 +216,7 @@ func submit_answer(player_id, submission) -> void:
 func all_players_submitted() -> bool:
 	for matchup in game_round["matchups"]:
 		for player_id in matchup["players"]:
-			if player_id == null:
+			if player_id == null or not players.has(player_id) or not players[player_id]["connected"]:
 				continue
 
 			if not matchup["submissions"].has(player_id):
