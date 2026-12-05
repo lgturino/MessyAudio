@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bks1avpswgc36"]
 
-[ext_resource type="Script" path="res://client/client_main.gd" id="1_client"]
+[ext_resource type="Script" uid="uid://c1ayfpmm5r5a7" path="res://client/client_main.gd" id="1_client"]
 [ext_resource type="Theme" uid="uid://c8c63jpqleqlq" path="res://host/HostTheme.tres" id="2_theme"]
 
-[node name="ClientMain" type="Control"]
+[node name="ClientMain" type="Control" unique_id=2072252767]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_client")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=853002174]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.22401339, 0.15673754, 0.48017287, 1)
 
-[node name="Scroll" type="ScrollContainer" parent="."]
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=647533566]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="Margins" type="MarginContainer" parent="Scroll"]
+[node name="Margins" type="MarginContainer" parent="Scroll" unique_id=2097180090]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 24
@@ -39,261 +39,260 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 32
 
-[node name="JoinScreen" type="VBoxContainer" parent="Scroll/Margins"]
+[node name="JoinScreen" type="VBoxContainer" parent="Scroll/Margins" unique_id=1990244642]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Scroll/Margins/JoinScreen"]
+[node name="Title" type="Label" parent="Scroll/Margins/JoinScreen" unique_id=1287549549]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
+text = "SOUNDS ABOUT WRITE"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "SOUNDS ABOUT WRITE"
 
-[node name="NameLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+[node name="NameLabel" type="Label" parent="Scroll/Margins/JoinScreen" unique_id=575260462]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "Your name"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Your name"
 
-[node name="NameEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen"]
-layout_mode = 2
+[node name="NameEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen" unique_id=2228541]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 placeholder_text = "Name"
 max_length = 16
 
-[node name="CodeLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+[node name="CodeLabel" type="Label" parent="Scroll/Margins/JoinScreen" unique_id=2077348637]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "Join code (on the big screen)"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Join code (on the big screen)"
 
-[node name="CodeEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen"]
-layout_mode = 2
+[node name="CodeEdit" type="LineEdit" parent="Scroll/Margins/JoinScreen" unique_id=1934318360]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 placeholder_text = "1234"
 max_length = 4
 virtual_keyboard_type = 2
 
-[node name="JoinButton" type="Button" parent="Scroll/Margins/JoinScreen"]
-layout_mode = 2
+[node name="JoinButton" type="Button" parent="Scroll/Margins/JoinScreen" unique_id=1539296218]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 text = "Join"
 
-[node name="StatusLabel" type="Label" parent="Scroll/Margins/JoinScreen"]
+[node name="StatusLabel" type="Label" parent="Scroll/Margins/JoinScreen" unique_id=1425993799]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.75, 0.75, 1)
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
-text = ""
 
-[node name="BackButton" type="Button" parent="Scroll/Margins/JoinScreen"]
-layout_mode = 2
+[node name="BackButton" type="Button" parent="Scroll/Margins/JoinScreen" unique_id=1571355120]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 text = "Back"
 
-[node name="InfoScreen" type="VBoxContainer" parent="Scroll/Margins"]
-layout_mode = 2
+[node name="InfoScreen" type="VBoxContainer" parent="Scroll/Margins" unique_id=2086462887]
 visible = false
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="InfoTitle" type="Label" parent="Scroll/Margins/InfoScreen"]
+[node name="InfoTitle" type="Label" parent="Scroll/Margins/InfoScreen" unique_id=491102395]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
+text = "Heads up!"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Heads up!"
 
-[node name="InfoText" type="Label" parent="Scroll/Margins/InfoScreen"]
+[node name="InfoText" type="Label" parent="Scroll/Margins/InfoScreen" unique_id=1687113312]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
+text = "Watch the big screen!"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Watch the big screen!"
 
-[node name="WriteScreen" type="VBoxContainer" parent="Scroll/Margins"]
-layout_mode = 2
+[node name="WriteScreen" type="VBoxContainer" parent="Scroll/Margins" unique_id=1686217203]
 visible = false
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="RoundLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+[node name="RoundLabel" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=518153821]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
-autowrap_mode = 3
 text = "Round 1"
-
-[node name="PromptLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Prompt"
 
-[node name="TimerLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+[node name="PromptLabel" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=868662488]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "Prompt"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TimerLabel" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=1976250009]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "Time left: 120 s"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Time left: 120 s"
 
-[node name="HearLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+[node name="HearLabel" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=2112864223]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+text = "Tap to hear the sounds:"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Tap to hear the sounds:"
 
-[node name="SoundGrid" type="GridContainer" parent="Scroll/Margins/WriteScreen"]
+[node name="SoundGrid" type="GridContainer" parent="Scroll/Margins/WriteScreen" unique_id=961990207]
 layout_mode = 2
 columns = 2
 
-[node name="Sound1" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
-layout_mode = 2
+[node name="Sound1" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid" unique_id=2080717012]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound 1"
 
-[node name="Sound2" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
-layout_mode = 2
+[node name="Sound2" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid" unique_id=698147176]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound 2"
 
-[node name="Sound3" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
-layout_mode = 2
+[node name="Sound3" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid" unique_id=1692077317]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound 3"
 
-[node name="Sound4" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
-layout_mode = 2
+[node name="Sound4" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid" unique_id=1588949768]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound 4"
 
-[node name="Sound5" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid"]
-layout_mode = 2
+[node name="Sound5" type="Button" parent="Scroll/Margins/WriteScreen/SoundGrid" unique_id=51594760]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound 5"
 
-[node name="PickLabel" type="Label" parent="Scroll/Margins/WriteScreen"]
+[node name="PickLabel" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=1723541857]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+text = "Pick 3 sounds, put them in any order, and write the lines in between:"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Pick 3 sounds, put them in any order, and write the lines in between:"
 
-[node name="Text1" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
-layout_mode = 2
+[node name="Text1" type="LineEdit" parent="Scroll/Margins/WriteScreen" unique_id=121390127]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 placeholder_text = "Line 1"
 max_length = 120
 
-[node name="SoundPick1" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
-layout_mode = 2
+[node name="SoundPick1" type="OptionButton" parent="Scroll/Margins/WriteScreen" unique_id=1285824828]
 custom_minimum_size = Vector2(0, 56)
-
-[node name="Text2" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
 layout_mode = 2
+
+[node name="Text2" type="LineEdit" parent="Scroll/Margins/WriteScreen" unique_id=1947845469]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 placeholder_text = "Line 2"
 max_length = 120
 
-[node name="SoundPick2" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
-layout_mode = 2
+[node name="SoundPick2" type="OptionButton" parent="Scroll/Margins/WriteScreen" unique_id=978228566]
 custom_minimum_size = Vector2(0, 56)
-
-[node name="Text3" type="LineEdit" parent="Scroll/Margins/WriteScreen"]
 layout_mode = 2
+
+[node name="Text3" type="LineEdit" parent="Scroll/Margins/WriteScreen" unique_id=755614103]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 placeholder_text = "Line 3"
 max_length = 120
 
-[node name="SoundPick3" type="OptionButton" parent="Scroll/Margins/WriteScreen"]
-layout_mode = 2
+[node name="SoundPick3" type="OptionButton" parent="Scroll/Margins/WriteScreen" unique_id=1872909652]
 custom_minimum_size = Vector2(0, 56)
-
-[node name="SubmitButton" type="Button" parent="Scroll/Margins/WriteScreen"]
 layout_mode = 2
+
+[node name="SubmitButton" type="Button" parent="Scroll/Margins/WriteScreen" unique_id=302476894]
 custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
 text = "Submit"
 
-[node name="WriteStatus" type="Label" parent="Scroll/Margins/WriteScreen"]
+[node name="WriteStatus" type="Label" parent="Scroll/Margins/WriteScreen" unique_id=1007268177]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.75, 0.75, 1)
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 autowrap_mode = 3
-text = ""
 
-[node name="VoteScreen" type="VBoxContainer" parent="Scroll/Margins"]
-layout_mode = 2
+[node name="VoteScreen" type="VBoxContainer" parent="Scroll/Margins" unique_id=1521532430]
 visible = false
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="VoteTitle" type="Label" parent="Scroll/Margins/VoteScreen"]
+[node name="VoteTitle" type="Label" parent="Scroll/Margins/VoteScreen" unique_id=2143006569]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
+text = "Which story was funnier?"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Which story was funnier?"
 
-[node name="VoteTimer" type="Label" parent="Scroll/Margins/VoteScreen"]
+[node name="VoteTimer" type="Label" parent="Scroll/Margins/VoteScreen" unique_id=1018859227]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "Time left: 20 s"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Time left: 20 s"
 
-[node name="StoryA" type="Button" parent="Scroll/Margins/VoteScreen"]
-layout_mode = 2
+[node name="StoryA" type="Button" parent="Scroll/Margins/VoteScreen" unique_id=1806559274]
 custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
 text = "Story A"
 
-[node name="StoryB" type="Button" parent="Scroll/Margins/VoteScreen"]
-layout_mode = 2
+[node name="StoryB" type="Button" parent="Scroll/Margins/VoteScreen" unique_id=1461199485]
 custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
 text = "Story B"
 
-[node name="GameOverScreen" type="VBoxContainer" parent="Scroll/Margins"]
-layout_mode = 2
+[node name="GameOverScreen" type="VBoxContainer" parent="Scroll/Margins" unique_id=2107877662]
 visible = false
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="GameOverTitle" type="Label" parent="Scroll/Margins/GameOverScreen"]
+[node name="GameOverTitle" type="Label" parent="Scroll/Margins/GameOverScreen" unique_id=2132912093]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
+text = "Game over!"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Game over!"
 
-[node name="WinnerLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+[node name="WinnerLabel" type="Label" parent="Scroll/Margins/GameOverScreen" unique_id=104655351]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
+text = "Winner:"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Winner:"
 
-[node name="ThanksLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+[node name="ThanksLabel" type="Label" parent="Scroll/Margins/GameOverScreen" unique_id=1670631916]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+text = "Thanks for playing."
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Thanks for playing."
 
-[node name="CountdownLabel" type="Label" parent="Scroll/Margins/GameOverScreen"]
+[node name="CountdownLabel" type="Label" parent="Scroll/Margins/GameOverScreen" unique_id=581876319]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
+text = "Closing in 6..."
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "Closing in 6..."
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=270336288]
 
 [connection signal="pressed" from="Scroll/Margins/JoinScreen/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="Scroll/Margins/JoinScreen/BackButton" to="." method="_on_back_button_pressed"]

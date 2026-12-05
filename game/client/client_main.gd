@@ -192,7 +192,7 @@ func show_write_screen(data: Dictionary) -> void:
 	submitted = false
 
 	round_label.text = "Round %d" % int(data["round"])
-	prompt_label.text = data["prompt"]
+	prompt_label.text = "Prompt: %s" % data["prompt"]
 	write_status.text = ""
 
 	var buttons := [sound_1, sound_2, sound_3, sound_4, sound_5]

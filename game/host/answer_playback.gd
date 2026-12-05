@@ -33,7 +33,7 @@ signal continue_requested
 var submissions: Array[Dictionary] = []
 var sound_library: SoundLibrary
 
-const TEXT_DURATION: float = 3.0
+const TEXT_DURATION: float = 5.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
