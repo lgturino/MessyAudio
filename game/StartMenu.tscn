@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://wrrojef4vmm5"]
 
-[ext_resource type="Script" path="res://start_menu.gd" id="1_start"]
+[ext_resource type="Script" uid="uid://cbl1f1u5y4vxu" path="res://start_menu.gd" id="1_start"]
 [ext_resource type="Theme" uid="uid://c8c63jpqleqlq" path="res://host/HostTheme.tres" id="2_theme"]
 
-[node name="StartMenu" type="Control"]
+[node name="StartMenu" type="Control" unique_id=2129839660]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_start")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=693789315]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.22401339, 0.15673754, 0.48017287, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1239024043]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -37,28 +37,33 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="VBoxContainer"]
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=719803069]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "SOUNDS ABOUT WRITE"
 horizontal_alignment = 1
 
-[node name="Host" type="Button" parent="VBoxContainer"]
+[node name="Host" type="Button" parent="VBoxContainer" unique_id=1065063187]
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 text = "Host game (big screen)"
 
-[node name="Join" type="Button" parent="VBoxContainer"]
+[node name="Join" type="Button" parent="VBoxContainer" unique_id=915652040]
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 text = "Join game"
 
-[node name="Settings" type="Button" parent="VBoxContainer"]
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=26165433]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 text = "Settings"
 
-[node name="Credits" type="Button" parent="VBoxContainer"]
+[node name="HowToPlay" type="Button" parent="VBoxContainer" unique_id=764196682]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "How To Play"
+
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=76522184]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 text = "Credits"
@@ -66,4 +71,5 @@ text = "Credits"
 [connection signal="pressed" from="VBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="VBoxContainer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/HowToPlay" to="." method="_on_how_to_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
