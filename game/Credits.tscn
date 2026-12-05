@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://b66d8miyi8j1x"]
 
-[ext_resource type="Script" path="res://credits.gd" id="1_credits"]
+[ext_resource type="Script" uid="uid://billue03teg1a" path="res://credits.gd" id="1_credits"]
 [ext_resource type="Theme" uid="uid://c8c63jpqleqlq" path="res://host/HostTheme.tres" id="2_theme"]
 
-[node name="Credits" type="Control"]
+[node name="Credits" type="Control" unique_id=124661410]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_credits")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=505889482]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.22401339, 0.15673754, 0.48017287, 1)
 
-[node name="Margins" type="MarginContainer" parent="."]
+[node name="Margins" type="MarginContainer" parent="." unique_id=2076463241]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,78 +34,84 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 40
 
-[node name="VBox" type="VBoxContainer" parent="Margins"]
+[node name="VBox" type="VBoxContainer" parent="Margins" unique_id=669259051]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 6
+alignment = 1
 
-[node name="Title" type="Label" parent="Margins/VBox"]
+[node name="Title" type="Label" parent="Margins/VBox" unique_id=29385009]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "CREDITS"
 horizontal_alignment = 1
 
-[node name="Heading1" type="Label" parent="Margins/VBox"]
+[node name="Developers" type="Label" parent="Margins/VBox" unique_id=1420752754]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
-text = "Game Design"
+text = "Developers"
 horizontal_alignment = 1
 
-[node name="Names1" type="Label" parent="Margins/VBox"]
+[node name="Names1" type="Label" parent="Margins/VBox" unique_id=838659821]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Name"
+text = "Meedo Alghamdi, Joseph Cohen, Luis Turino, Maia Lee DeMeyer"
 horizontal_alignment = 1
 
-[node name="Heading2" type="Label" parent="Margins/VBox"]
+[node name="Heading2" type="Label" parent="Margins/VBox" unique_id=709506899]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 text = "Programming"
 horizontal_alignment = 1
 
-[node name="Names2" type="Label" parent="Margins/VBox"]
+[node name="Names2" type="Label" parent="Margins/VBox" unique_id=1299849721]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Name"
 horizontal_alignment = 1
 
-[node name="Heading3" type="Label" parent="Margins/VBox"]
+[node name="Heading3" type="Label" parent="Margins/VBox" unique_id=2057284104]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 text = "Art"
 horizontal_alignment = 1
 
-[node name="Names3" type="Label" parent="Margins/VBox"]
+[node name="Names3" type="Label" parent="Margins/VBox" unique_id=94585256]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Name"
 horizontal_alignment = 1
 
-[node name="Heading4" type="Label" parent="Margins/VBox"]
+[node name="Heading4" type="Label" parent="Margins/VBox" unique_id=807625890]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 text = "Audio & Music"
 horizontal_alignment = 1
 
-[node name="Names4" type="Label" parent="Margins/VBox"]
+[node name="Names4" type="Label" parent="Margins/VBox" unique_id=1961897090]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Name"
 horizontal_alignment = 1
 
-[node name="Heading5" type="Label" parent="Margins/VBox"]
+[node name="SpecialThanks" type="Label" parent="Margins/VBox" unique_id=531104878]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 text = "Special Thanks"
 horizontal_alignment = 1
 
-[node name="Names5" type="Label" parent="Margins/VBox"]
+[node name="Names5" type="Label" parent="Margins/VBox" unique_id=1068536789]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Name"
+text = "Rik Eberhardt, Philip Tan"
 horizontal_alignment = 1
 
-[node name="BackButton" type="Button" parent="Margins/VBox"]
+[node name="BackButton" type="Button" parent="Margins/VBox" unique_id=1500571178]
 custom_minimum_size = Vector2(300, 64)
 layout_mode = 2
 size_flags_horizontal = 4

@@ -28,6 +28,11 @@ GameSettings="*res://settings/game_settings.gd"
 
 project/assembly_name="Godot Multiplayer"
 
+[editor]
+
+version_control/plugin_name="GitPlugin"
+version_control/autoload_on_startup=true
+
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_vim/plugin.cfg")
+enabled=PackedStringArray()
